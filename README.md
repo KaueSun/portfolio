@@ -6,7 +6,7 @@ Portfólio pessoal de Kaue Oliveira, com superfícies em grafite e detalhes em v
 
 - Apresentação: nome, área de atuação, foto interativa, projeto em destaque e atalhos para habilidades.
 - Sobre mim: objetivos profissionais e áreas de atuação.
-- Projetos: OliSnack API em destaque e carrossel com oito projetos.
+- Projetos: OliSnack API em destaque e carrossel com 11 projetos.
 - Estudos de caso: páginas estáticas dos três projetos principais, com problema,
   solução, arquitetura, decisões, limites e possíveis evoluções.
 - Habilidades: frontend, backend, dados/infraestrutura, IA/automação, ferramentas
@@ -24,6 +24,9 @@ O site não depende de requisições à API do GitHub para exibir os projetos.
 - [EEVEE](https://github.com/KaueSun/Eevee-assistant): assistente de voz para Windows com OpenAI, memória por perfil, biblioteca local e Google Agenda opcional.
 - [OliSnack API](https://github.com/KaueSun/OliSnack-API): API de pratos brasileiros com FastAPI e PostgreSQL.
 - [Viral Cuts Bot](https://github.com/KaueSun/Viral-bot): cortes de vídeo, transcrição, legendas e organização Kanban.
+- [KTalk](https://github.com/KaueSun/KTalk---Legendas-em-tempo-real): legendas ao vivo e tradução local no Windows.
+- [Graph Wars](https://github.com/KaueSun/graph-wars): plataforma de estudo e jogo de Teoria dos Grafos.
+- CalmaMente: projeto desenvolvido em equipe.
 - [Sistema de estoque](https://github.com/KaueSun/sistema-de-estoque): protótipo CRUD com simulação de cargos no front-end.
 - [NutriSearch](https://github.com/KaueSun/Sistema-de-Consulta-de-Calorias): consulta nutricional com a API USDA.
 - [Dashboard de comunicação](https://github.com/KaueSun/dashboard-comunicacao-interna): protótipo MVC com JSONPlaceholder.
