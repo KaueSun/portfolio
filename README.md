@@ -1,18 +1,18 @@
 # portfolio
 
-Portfólio pessoal de Kaue Oliveira, com identidade roxa e efeitos sutis.
+Portfólio pessoal de Kaue Oliveira, com superfícies em grafite e detalhes em violeta.
 
 ## estrutura
 
-- Apresentação: nome, área de atuação, foto, redes e acesso aos projetos.
-- Sobre mim: objetivos profissionais e graduação em Ciência da Computação (4º período, cursando).
+- Apresentação: nome, área de atuação, foto interativa, projeto em destaque e atalhos para habilidades.
+- Sobre mim: objetivos profissionais e áreas de atuação.
 - Projetos: EEVEE em destaque, seguida de OliSnack API e Viral Cuts Bot;
   os demais projetos continuam disponíveis, com o portfólio ao final.
 - Estudos de caso: páginas estáticas dos três projetos principais, com problema,
   solução, arquitetura, decisões, limites e possíveis evoluções.
 - Habilidades: frontend, backend, dados/infraestrutura, IA/automação, ferramentas
   e fundamentos, com links para os projetos em que cada tecnologia é aplicada.
-- Agora: projeto em construção, temas de estudo e oportunidades buscadas.
+- Experiência: formação, projetos em desenvolvimento e temas de estudo.
 - Currículo: PDF de uma página com dados da formação e projetos do portfólio.
 - Contato: e-mail, LinkedIn, WhatsApp e GitHub.
 
@@ -57,13 +57,15 @@ portfolio/
 └── assets/
     ├── css/
     │   ├── main.css
-    │   └── showcase.css
+    │   ├── showcase.css
+    │   └── portfolio.css
     ├── docs/kaue-oliveira-curriculo.pdf
     ├── js/
     │   ├── main.js
     │   ├── effects.js
     │   └── guide.js
     ├── images/
+    │   ├── profile-cutout.webp
     │   └── profile.jpg
     └── icons/
         └── favicon.svg
@@ -73,18 +75,19 @@ portfolio/
 - `assets/css/main.css`: estilos e responsividade.
 - `assets/css/showcase.css`: destaque da EEVEE, estudos de caso, habilidades,
   guia e refinamentos responsivos da apresentação.
-- `assets/js/main.js`: menu móvel, navegação ativa, controle de movimento e cópia de e-mail.
-- `assets/js/effects.js`: partículas, botões magnéticos e iluminação dos cards.
+- `assets/css/portfolio.css`: composição da abertura, navegação inferior e tema grafite.
+- `assets/js/main.js`: menu móvel, navegação ativa, retrato interativo, controle de movimento e cópia de e-mail.
+- `assets/js/effects.js`: botões magnéticos e iluminação dos cards.
 - `assets/js/guide.js`: guia opcional com perguntas e respostas prontas, em um
   diálogo nativo acessível. Não executa IA, não usa microfone e não envia dados.
-- `assets/images/profile.jpg`: foto original com tratamento de cor apenas em CSS.
+- `assets/images/profile-cutout.webp`: retrato exibido na abertura, com fundo transparente.
+- `assets/images/profile.jpg`: foto anterior.
 - `assets/icons/favicon.svg`: ícone do site.
 - Ícones de interface e logos: [Bootstrap Icons v1.13.1](https://icons.getbootstrap.com/),
   sob licença MIT preservada em `assets/icons/LICENSE-bootstrap-icons.txt`.
   Os símbolos SVG ficam embutidos em cada página e funcionam sem CDN, fontes
   de ícones ou JavaScript. Os textos dos links continuam acessíveis; os SVGs
-  decorativos usam `aria-hidden`. No celular, os links sociais formam duas colunas
-  com áreas de toque de pelo menos 46 px.
+  decorativos usam `aria-hidden`.
 
 ## executar localmente
 
@@ -95,21 +98,19 @@ de transferência está disponível em um contexto seguro (HTTPS ou localhost).
 ## interações e acessibilidade
 
 - Menu móvel com suporte a Escape, foco por teclado e indicação da seção atual.
-- Entradas ao rolar e inclinação sutil da foto, respeitando `prefers-reduced-motion`.
+- Barra de navegação inferior fixa no celular, com suporte à área segura da tela.
+- Movimento em camadas da foto com mouse ou toque, respeitando `prefers-reduced-motion`.
 - Controle para pausar e retomar efeitos; movimento reduzido do sistema tem prioridade.
-- Cena de partículas limitada a 30 fps, com resolução limitada a 1,5× e menos pontos no celular.
-- Animação suspensa quando a abertura sai da tela ou a aba fica oculta.
-- Fundo estático em CSS quando JavaScript ou Canvas não estão disponíveis.
 - Conteúdo e navegação disponíveis mesmo sem JavaScript.
 - Fontes locais de fallback caso o Google Fonts esteja indisponível.
 - Links diretos para o repositório deste portfólio, GitHub e contatos existentes.
-- No celular, o guia fica em uma bolha de 48 px para reduzir a cobertura de conteúdo.
+- O guia fica no rodapé da página inicial e pode ser aberto nos estudos de caso.
 - Páginas próprias usam caminhos relativos e diretórios com `index.html`, sem
   exigir roteador JavaScript ou regras especiais de reescrita.
 
 ## currículo
 
-O botão `Baixar currículo` aponta para um PDF real em `assets/docs/`. Seu conteúdo
+O link `Baixar currículo` da seção Experiência aponta para um PDF em `assets/docs/`. Seu conteúdo
 usa apenas os dados já presentes no portfólio e nos projetos; instituição,
 previsão de formatura e experiência profissional não foram presumidas.
 
@@ -122,7 +123,7 @@ PDF após editar e mantenha formação e tecnologias sincronizadas com o site.
 
 - Home e três páginas de projeto verificadas em 320, 360, 390, 620, 768, 1024 e
   1440 px, sem rolagem horizontal.
-- Menu móvel, Escape, retorno de foco, guia, download do PDF e controle de efeitos.
+- Menu móvel, Escape, retorno de foco, guia, PDF e controle de movimento por mouse e toque.
 - Conteúdo e navegação também conferidos com JavaScript desativado.
 - PDF de uma página renderizado e inspecionado visualmente.
 
@@ -139,3 +140,4 @@ perspectiva, IntersectionObserver e requestAnimationFrame. Não requer React ou
 Three.js para executar e mantém a estrutura estática original do projeto.
 
 link: portfolio-dem3.vercel.app
+

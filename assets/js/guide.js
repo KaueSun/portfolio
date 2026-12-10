@@ -52,5 +52,7 @@
     const box = dialog.getBoundingClientRect();
     if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
   });
-  document.body.append(launch, dialog);
+  const mount = document.querySelector('#guide-launch-point') ?? document.body;
+  mount.append(launch);
+  document.body.append(dialog);
 })();

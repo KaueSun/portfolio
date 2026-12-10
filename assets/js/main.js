@@ -4,6 +4,7 @@
 document.documentElement.classList.add('has-js');
 const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
+const dock = document.querySelector('.dock');
 const mobileQuery = window.matchMedia('(max-width: 620px)');
 const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
@@ -25,19 +26,21 @@ function syncMenu() {
 syncMenu();
 mobileQuery.addEventListener('change', syncMenu);
 menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
-navigation.addEventListener('click', (event) => {
+function focusSection(event) {
   const link = event.target.closest('a');
-  if (!link) return;
+  if (!link || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
   setMenu(false);
-  if (mobileQuery.matches) {
-    const target = document.querySelector(link.hash);
-    if (target) {
-      target.setAttribute('tabindex', '-1');
-      target.focus({ preventScroll: true });
-      target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
-    }
-  }
-});
+  if (!mobileQuery.matches) return;
+
+  const target = document.getElementById(link.hash.slice(1));
+  if (!target) return;
+  target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
+  target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
+}
+
+navigation.addEventListener('click', focusSection);
+dock.addEventListener('click', focusSection);
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') setMenu(false, true);
 });
@@ -72,56 +75,66 @@ function syncReveals() {
 syncReveals();
 motionQuery.addEventListener('change', syncReveals);
 
-const sectionLinks = [...navigation.querySelectorAll('a')];
-const sections = sectionLinks.map((link) => document.querySelector(link.hash));
-const progress = document.querySelector('.scroll-progress');
+const primaryLinks = [...navigation.querySelectorAll('a')];
+const sectionLinks = [...primaryLinks, ...dock.querySelectorAll('a')];
+const sections = primaryLinks.map((link) => document.getElementById(link.hash.slice(1)));
 const header = document.querySelector('.site-header');
 let scrollFrame = 0;
+
 function updateScroll() {
   scrollFrame = 0;
-  header.classList.toggle('is-scrolled', window.scrollY > 30);
-  const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-  const fraction = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
-  progress.style.transform = `scaleX(${fraction})`;
-  const offset = header.offsetHeight + window.innerHeight * 0.3;
+  const offset = header.offsetHeight + Math.min(120, window.innerHeight * 0.15);
   let current = sections[0];
-  sections.forEach((section) => { if (section.getBoundingClientRect().top <= offset) current = section; });
-  if (fraction >= 0.995) current = sections[sections.length - 1];
+  sections.forEach((section) => {
+    if (section.getBoundingClientRect().top <= offset) current = section;
+  });
+  if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+    current = sections[sections.length - 1];
+  }
   sectionLinks.forEach((link) => {
     if (link.hash === `#${current.id}`) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
 }
+
 function requestScrollUpdate() {
   if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateScroll);
 }
+
 window.addEventListener('scroll', requestScrollUpdate, { passive: true });
 window.addEventListener('resize', requestScrollUpdate, { passive: true });
 window.addEventListener('load', requestScrollUpdate);
 updateScroll();
 
-// Subtle tilt only for precise pointers and when motion is allowed.
-const portrait = document.querySelector('[data-tilt]');
-let tiltFrame = 0;
-function resetTilt() {
-  window.cancelAnimationFrame(tiltFrame);
-  portrait.style.removeProperty('--rx');
-  portrait.style.removeProperty('--ry');
+// Translate the portrait and its echoes while preserving native vertical scrolling.
+const portrait = document.querySelector('[data-parallax]');
+let portraitFrame = 0;
+
+function resetPortrait() {
+  window.cancelAnimationFrame(portraitFrame);
+  portrait.style.removeProperty('--shift-x');
+  portrait.style.removeProperty('--shift-y');
 }
+
 portrait.addEventListener('pointermove', (event) => {
-  if (!motionAllowed() || !finePointerQuery.matches) return;
-  const bounds = portrait.getBoundingClientRect();
-  const x = ((event.clientX - bounds.left) / bounds.width - 0.5) * 5;
-  const y = ((event.clientY - bounds.top) / bounds.height - 0.5) * -5;
-  window.cancelAnimationFrame(tiltFrame);
-  tiltFrame = window.requestAnimationFrame(() => {
-    portrait.style.setProperty('--rx', `${y.toFixed(2)}deg`);
-    portrait.style.setProperty('--ry', `${x.toFixed(2)}deg`);
+  if (!motionAllowed() || (event.pointerType === 'touch' && !event.isPrimary)) return;
+  if (event.pointerType === 'mouse' && !finePointerQuery.matches) return;
+
+  const { left, top, width, height } = portrait.getBoundingClientRect();
+  const x = Math.min(1, Math.max(0, (event.clientX - left) / width)) - 0.5;
+  const y = Math.min(1, Math.max(0, (event.clientY - top) / height)) - 0.5;
+  window.cancelAnimationFrame(portraitFrame);
+  portraitFrame = window.requestAnimationFrame(() => {
+    portrait.style.setProperty('--shift-x', `${(x * 38).toFixed(2)}px`);
+    portrait.style.setProperty('--shift-y', `${(y * 26).toFixed(2)}px`);
   });
+}, { passive: true });
+
+['pointerleave', 'pointerup', 'pointercancel'].forEach((type) => {
+  portrait.addEventListener(type, resetPortrait);
 });
-portrait.addEventListener('pointerleave', resetTilt);
-motionQuery.addEventListener('change', resetTilt);
-finePointerQuery.addEventListener('change', resetTilt);
+motionQuery.addEventListener('change', resetPortrait);
+finePointerQuery.addEventListener('change', resetPortrait);
 
 const copyButton = document.querySelector('.copy-email');
 const copyLabel = copyButton.querySelector('.copy-label');
@@ -163,7 +176,7 @@ effectsToggle.addEventListener('click', () => {
   document.documentElement.classList.toggle('motion-paused', effectsPaused);
   syncEffectsToggle();
   syncReveals();
-  resetTilt();
+  resetPortrait();
   document.dispatchEvent(new Event('effectschange'));
 });
 motionQuery.addEventListener('change', syncEffectsToggle);
