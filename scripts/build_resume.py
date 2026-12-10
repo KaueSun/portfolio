@@ -44,3 +44,4 @@ add('<b>Frontend:</b> HTML, CSS e JavaScript.<br/><b>Backend e dados:</b> Python
 doc=SimpleDocTemplate(str(DEST),pagesize=A4,rightMargin=43,leftMargin=43,topMargin=38,bottomMargin=34,title='Currículo - Kaue de Oliveira',author='Kaue de Oliveira')
 doc.build(content)
 print(DEST)
+

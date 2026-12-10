@@ -6,13 +6,13 @@ Portfólio pessoal de Kaue Oliveira, com superfícies em grafite e detalhes em v
 
 - Apresentação: nome, área de atuação, foto interativa, projeto em destaque e atalhos para habilidades.
 - Sobre mim: objetivos profissionais e áreas de atuação.
-- Projetos: EEVEE em destaque, seguida de OliSnack API e Viral Cuts Bot;
-  os demais projetos continuam disponíveis, com o portfólio ao final.
+- Projetos: OliSnack API em destaque e carrossel com oito projetos.
 - Estudos de caso: páginas estáticas dos três projetos principais, com problema,
   solução, arquitetura, decisões, limites e possíveis evoluções.
 - Habilidades: frontend, backend, dados/infraestrutura, IA/automação, ferramentas
   e fundamentos, com links para os projetos em que cada tecnologia é aplicada.
 - Experiência: formação, projetos em desenvolvimento e temas de estudo.
+- Certificados: cursos concluídos, carga horária e links de validação da instituição.
 - Currículo: PDF de uma página com dados da formação e projetos do portfólio.
 - Contato: e-mail, LinkedIn, WhatsApp e GitHub.
 
@@ -29,8 +29,7 @@ O site não depende de requisições à API do GitHub para exibir os projetos.
 - [Dashboard de comunicação](https://github.com/KaueSun/dashboard-comunicacao-interna): protótipo MVC com JSONPlaceholder.
 - [Conselheiro Socrático](https://github.com/KaueSun/Api-gemini): aplicação de terminal com Node.js e Google Gemini.
 
-Os cards usam ilustrações abstratas; não representam capturas das interfaces.
-A arte da EEVEE é feita em CSS. Não há screenshots ou vídeos de demonstração.
+Os cards usam ilustrações abstratas.
 Os detalhes foram conferidos nos READMEs públicos em 25/09/2026. As páginas
 separam capacidades atuais de possibilidades de evolução, sem prometer prazos.
 Para atualizar a seleção, edite `index.html` e a página correspondente em
@@ -62,6 +61,7 @@ portfolio/
     ├── docs/kaue-oliveira-curriculo.pdf
     ├── js/
     │   ├── main.js
+    │   ├── projects.js
     │   ├── effects.js
     │   └── guide.js
     ├── images/
@@ -73,10 +73,11 @@ portfolio/
 
 - `index.html`: conteúdo e estrutura do site.
 - `assets/css/main.css`: estilos e responsividade.
-- `assets/css/showcase.css`: destaque da EEVEE, estudos de caso, habilidades,
+- `assets/css/showcase.css`: estilos base dos projetos, estudos de caso, habilidades,
   guia e refinamentos responsivos da apresentação.
 - `assets/css/portfolio.css`: composição da abertura, navegação inferior e tema grafite.
-- `assets/js/main.js`: menu móvel, navegação ativa, retrato interativo, controle de movimento e cópia de e-mail.
+- `assets/js/main.js`: navegação ativa, retrato interativo, controle de movimento e cópia de e-mail.
+- `assets/js/projects.js`: controles e contador do carrossel.
 - `assets/js/effects.js`: botões magnéticos e iluminação dos cards.
 - `assets/js/guide.js`: guia opcional com perguntas e respostas prontas, em um
   diálogo nativo acessível. Não executa IA, não usa microfone e não envia dados.
@@ -97,8 +98,8 @@ de transferência está disponível em um contexto seguro (HTTPS ou localhost).
 
 ## interações e acessibilidade
 
-- Menu móvel com suporte a Escape, foco por teclado e indicação da seção atual.
-- Barra de navegação inferior fixa no celular, com suporte à área segura da tela.
+- Uma navegação com indicação da seção atual, no cabeçalho do desktop e na barra inferior do celular.
+- Carrossel com deslize pelo toque, arraste com o mouse, setas e suporte a teclado.
 - Movimento em camadas da foto com mouse ou toque, respeitando `prefers-reduced-motion`.
 - Controle para pausar e retomar efeitos; movimento reduzido do sistema tem prioridade.
 - Conteúdo e navegação disponíveis mesmo sem JavaScript.
@@ -123,7 +124,7 @@ PDF após editar e mantenha formação e tecnologias sincronizadas com o site.
 
 - Home e três páginas de projeto verificadas em 320, 360, 390, 620, 768, 1024 e
   1440 px, sem rolagem horizontal.
-- Menu móvel, Escape, retorno de foco, guia, PDF e controle de movimento por mouse e toque.
+- Navegação em desktop e celular, carrossel, guia, PDF e movimento por mouse e toque.
 - Conteúdo e navegação também conferidos com JavaScript desativado.
 - PDF de uma página renderizado e inspecionado visualmente.
 

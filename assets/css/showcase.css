@@ -227,3 +227,4 @@ body:has(.guide-dialog[open]) { overflow: hidden; }
   .hero-socials { gap: 10px; }
   .now-heading h2 { font-size: 30px; }
 }
+

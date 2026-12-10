@@ -2,34 +2,16 @@
 
 // Navigation, accessible interactions and motion preferences.
 document.documentElement.classList.add('has-js');
-const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
-const dock = document.querySelector('.dock');
 const mobileQuery = window.matchMedia('(max-width: 620px)');
 const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
 let effectsPaused = false;
 const motionAllowed = () => !motionQuery.matches && !effectsPaused;
 
-function setMenu(open, restoreFocus = false) {
-  navigation.classList.toggle('is-open', open);
-  menuToggle.setAttribute('aria-expanded', String(open));
-  menuToggle.querySelector('.menu-label').textContent = open ? 'Fechar' : 'Menu';
-  if (restoreFocus) menuToggle.focus();
-}
-
-function syncMenu() {
-  menuToggle.hidden = !mobileQuery.matches;
-  setMenu(false);
-}
-
-syncMenu();
-mobileQuery.addEventListener('change', syncMenu);
-menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
 function focusSection(event) {
   const link = event.target.closest('a');
   if (!link || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-  setMenu(false);
   if (!mobileQuery.matches) return;
 
   const target = document.getElementById(link.hash.slice(1));
@@ -40,16 +22,6 @@ function focusSection(event) {
 }
 
 navigation.addEventListener('click', focusSection);
-dock.addEventListener('click', focusSection);
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') setMenu(false, true);
-});
-document.addEventListener('click', (event) => {
-  if (!event.target.closest('.site-header')) setMenu(false);
-});
-document.addEventListener('focusin', (event) => {
-  if (!event.target.closest('.site-header')) setMenu(false);
-});
 
 // Observe once: no scroll handler per card and no permanently hidden content.
 let revealObserver;
@@ -75,9 +47,8 @@ function syncReveals() {
 syncReveals();
 motionQuery.addEventListener('change', syncReveals);
 
-const primaryLinks = [...navigation.querySelectorAll('a')];
-const sectionLinks = [...primaryLinks, ...dock.querySelectorAll('a')];
-const sections = primaryLinks.map((link) => document.getElementById(link.hash.slice(1)));
+const sectionLinks = [...navigation.querySelectorAll('a')];
+const sections = sectionLinks.map((link) => document.getElementById(link.hash.slice(1)));
 const header = document.querySelector('.site-header');
 let scrollFrame = 0;
 
