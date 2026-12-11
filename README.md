@@ -26,7 +26,7 @@ O site não depende de requisições à API do GitHub para exibir os projetos.
 - [Viral Cuts Bot](https://github.com/KaueSun/Viral-bot): cortes de vídeo, transcrição, legendas e organização Kanban.
 - [KTalk](https://github.com/KaueSun/KTalk---Legendas-em-tempo-real): legendas ao vivo e tradução local no Windows.
 - [Graph Wars](https://github.com/KaueSun/graph-wars): plataforma de estudo e jogo de Teoria dos Grafos.
-- CalmaMente: projeto desenvolvido em equipe.
+- [CalmaMente](https://github.com/Guilhermegg-06/Project-Unima-2): projeto desenvolvido em equipe.
 - [Sistema de estoque](https://github.com/KaueSun/sistema-de-estoque): protótipo CRUD com simulação de cargos no front-end.
 - [NutriSearch](https://github.com/KaueSun/Sistema-de-Consulta-de-Calorias): consulta nutricional com a API USDA.
 - [Dashboard de comunicação](https://github.com/KaueSun/dashboard-comunicacao-interna): protótipo MVC com JSONPlaceholder.
