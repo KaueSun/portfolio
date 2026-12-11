@@ -103,7 +103,7 @@ de transferência está disponível em um contexto seguro (HTTPS ou localhost).
 
 - Uma navegação com indicação da seção atual, no cabeçalho do desktop e na barra inferior do celular.
 - Carrossel com deslize pelo toque, arraste com o mouse, setas e suporte a teclado.
-- Movimento em camadas da foto com mouse ou toque, respeitando `prefers-reduced-motion`.
+- Movimento em camadas da foto seguindo o mouse em toda a página no desktop e reagindo ao toque sobre o retrato no celular, com suporte a `prefers-reduced-motion`.
 - Controle para pausar e retomar efeitos; movimento reduzido do sistema tem prioridade.
 - Conteúdo e navegação disponíveis mesmo sem JavaScript.
 - Fontes locais de fallback caso o Google Fonts esteja indisponível.
