@@ -6,7 +6,7 @@ Portfólio pessoal de Kaue Oliveira, com superfícies em grafite e detalhes em v
 
 - Apresentação: nome, área de atuação, foto interativa, projeto em destaque e atalhos para habilidades.
 - Sobre mim: objetivos profissionais e áreas de atuação.
-- Projetos: OliSnack API em destaque e carrossel com 11 projetos.
+- Projetos: OliSnack API em destaque e estante com 11 livros. Cada livro abre uma ficha com imagem, data do último commit registrado, tecnologias e links.
 - Estudos de caso: páginas estáticas dos três projetos principais, com problema,
   solução, arquitetura, decisões, limites e possíveis evoluções.
 - Habilidades: frontend, backend, dados/infraestrutura, IA/automação, ferramentas
@@ -60,7 +60,8 @@ portfolio/
     ├── css/
     │   ├── main.css
     │   ├── showcase.css
-    │   └── portfolio.css
+    │   ├── portfolio.css
+    │   └── project-shelf.css
     ├── docs/kaue-oliveira-curriculo.pdf
     ├── js/
     │   ├── main.js
@@ -69,7 +70,8 @@ portfolio/
     │   └── guide.js
     ├── images/
     │   ├── profile-cutout.webp
-    │   └── profile.jpg
+    │   ├── profile.jpg
+    │   └── projects/
     └── icons/
         └── favicon.svg
 ```
@@ -79,8 +81,9 @@ portfolio/
 - `assets/css/showcase.css`: estilos base dos projetos, estudos de caso, habilidades,
   guia e refinamentos responsivos da apresentação.
 - `assets/css/portfolio.css`: composição da abertura, navegação inferior e tema grafite.
+- `assets/css/project-shelf.css`: estante de livros e fichas dos projetos.
 - `assets/js/main.js`: navegação ativa, retrato interativo, controle de movimento e cópia de e-mail.
-- `assets/js/projects.js`: controles e contador do carrossel.
+- `assets/js/projects.js`: seleção e abertura dos livros da estante.
 - `assets/js/effects.js`: botões magnéticos e iluminação dos cards.
 - `assets/js/guide.js`: guia opcional com perguntas e respostas prontas, em um
   diálogo nativo acessível. Não executa IA, não usa microfone e não envia dados.
@@ -102,7 +105,7 @@ de transferência está disponível em um contexto seguro (HTTPS ou localhost).
 ## interações e acessibilidade
 
 - Uma navegação com indicação da seção atual, no cabeçalho do desktop e na barra inferior do celular.
-- Carrossel com deslize pelo toque, arraste com o mouse, setas e suporte a teclado.
+- Estante com seleção ao passar o mouse, abertura com um clique ou toque e navegação por teclado. A lista de projetos fica acessível sem JavaScript.
 - Movimento em camadas da foto seguindo o mouse em toda a página no desktop e reagindo ao toque sobre o retrato no celular, com suporte a `prefers-reduced-motion`.
 - Controle para pausar e retomar efeitos; movimento reduzido do sistema tem prioridade.
 - Conteúdo e navegação disponíveis mesmo sem JavaScript.
@@ -127,7 +130,7 @@ PDF após editar e mantenha formação e tecnologias sincronizadas com o site.
 
 - Home e três páginas de projeto verificadas em 320, 360, 390, 620, 768, 1024 e
   1440 px, sem rolagem horizontal.
-- Navegação em desktop e celular, carrossel, guia, PDF e movimento por mouse e toque.
+- Navegação em desktop e celular, estante, guia, PDF e movimento por mouse e toque.
 - Conteúdo e navegação também conferidos com JavaScript desativado.
 - PDF de uma página renderizado e inspecionado visualmente.
 
