@@ -132,25 +132,33 @@
     apply();
   });
 
-  // Clock with the time in Switzerland, summer time included.
-  const clock = document.querySelector('.cc-clock');
-  const clockTime = clock.querySelector('.clock-time');
-  const swissTime = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Zurich', timeStyle: 'medium' });
-  function updateClock() {
-    const text = swissTime.format(new Date());
-    const [hours, minutes, seconds] = text.split(':').map(Number);
-    const turn = (hand, degrees) => clock.querySelector(hand).style.setProperty('--angle', `${degrees}deg`);
-    turn('.clock-hour', (hours % 12) * 30 + minutes / 2);
-    turn('.clock-minute', minutes * 6 + seconds / 10);
-    turn('.clock-second', seconds * 6);
-    const short = text.slice(0, 5);
-    if (clockTime.textContent !== short) {
-      clockTime.textContent = short;
-      clock.setAttribute('aria-label', `Hora na Suíça: ${short}`);
-    }
-    setTimeout(updateClock, 1000 - Date.now() % 1000);
+  // GitHub activity: the latest weeks of the public contribution calendar.
+  const activity = document.querySelector('.cc-activity');
+  const activityGraph = activity.querySelector('.activity-graph');
+  const activityWeeks = 12;
+  function paintActivity(levels) {
+    const weeks = Math.ceil(levels.length / 7);
+    const recent = levels.slice(Math.max(0, weeks - activityWeeks) * 7);
+    activityGraph.replaceChildren(...Array.from({ length: activityWeeks * 7 }, (_, index) => {
+      const day = document.createElement('i');
+      day.className = index < recent.length ? `is-${recent[index]}` : 'is-later';
+      day.style.setProperty('--week', Math.floor(index / 7));
+      return day;
+    }));
   }
-  updateClock();
+  paintActivity('0'.repeat(activityWeeks * 7));
+  fetch('api/contributions')
+    .then((response) => (response.ok ? response.json() : Promise.reject(new Error(response.status))))
+    .then(({ total, levels }) => {
+      const count = total.toLocaleString('pt-BR');
+      const noun = total === 1 ? 'contribuição' : 'contribuições';
+      paintActivity(levels);
+      activityGraph.classList.add('is-ready');
+      activity.querySelector('strong').textContent = `${count} ${noun}`;
+      activity.querySelector('.activity-label span').textContent = 'no último ano';
+      activity.setAttribute('aria-label', `Atividade no GitHub: ${count} ${noun} no último ano`);
+    })
+    .catch(() => {}); // Without the data, the panel is still a link to the profile.
 
   const motionButton = document.querySelector('.cc-motion');
   const footerToggle = document.querySelector('#effects-toggle');
