@@ -1,12 +1,13 @@
 # portfolio
 
-Portfólio pessoal de Kaue Oliveira, com superfícies em grafite e detalhes em violeta.
+Portfólio pessoal de Kaue Oliveira, com paisagens dos Alpes suíços ao fundo e
+painéis de vidro flutuantes inspirados na Central de Controle do iPhone.
 
 ## estrutura
 
-- Apresentação: nome, área de atuação, foto interativa, projeto em destaque e atalhos para habilidades.
-- Sobre mim: objetivos profissionais e áreas de atuação.
-- Projetos: OliSnack API em destaque e estante com 11 livros. Cada livro abre uma ficha com imagem, data do último commit registrado, tecnologias e links.
+- Apresentação: nome entre o lago e os pinheiros, painel de atalhos à esquerda (contatos, currículo, luz, neve, foco e habilidades) e player de projetos à direita.
+- Sobre mim: foto interativa, objetivos profissionais e áreas de atuação.
+- Projetos: OliSnack API em destaque e estante em forma de chalé suíço com 11 livros. Cada livro abre uma ficha com imagem, data do último commit registrado, tecnologias e links.
 - Estudos de caso: páginas estáticas dos três projetos principais, com problema,
   solução, arquitetura, decisões, limites e possíveis evoluções.
 - Habilidades: frontend, backend, dados/infraestrutura, IA/automação, ferramentas
@@ -61,16 +62,19 @@ portfolio/
     │   ├── main.css
     │   ├── showcase.css
     │   ├── portfolio.css
-    │   └── project-shelf.css
+    │   ├── project-shelf.css
+    │   └── alps.css
     ├── docs/kaue-oliveira-curriculo.pdf
     ├── js/
     │   ├── main.js
     │   ├── projects.js
     │   ├── effects.js
-    │   └── guide.js
+    │   ├── guide.js
+    │   └── alps.js
     ├── images/
     │   ├── profile-cutout.webp
     │   ├── profile.jpg
+    │   ├── alps/
     │   └── projects/
     └── icons/
         └── favicon.svg
@@ -80,14 +84,17 @@ portfolio/
 - `assets/css/main.css`: estilos e responsividade.
 - `assets/css/showcase.css`: estilos base dos projetos, estudos de caso, habilidades,
   guia e refinamentos responsivos da apresentação.
-- `assets/css/portfolio.css`: composição da abertura, navegação inferior e tema grafite.
-- `assets/css/project-shelf.css`: estante de livros e fichas dos projetos.
+- `assets/css/portfolio.css`: cores do tema, navegação inferior e fundo dos estudos de caso.
+- `assets/css/project-shelf.css`: chalé de madeira com neve, livros e fichas dos projetos.
+- `assets/css/alps.css`: paisagens, painéis flutuantes, player, neve e suas versões para celular.
 - `assets/js/main.js`: navegação ativa, retrato interativo, controle de movimento e cópia de e-mail.
 - `assets/js/projects.js`: seleção e abertura dos livros da estante.
 - `assets/js/effects.js`: botões magnéticos e iluminação dos cards.
 - `assets/js/guide.js`: guia opcional com perguntas e respostas prontas, em um
   diálogo nativo acessível. Não executa IA, não usa microfone e não envia dados.
-- `assets/images/profile-cutout.webp`: retrato exibido na abertura, com fundo transparente.
+- `assets/js/alps.js`: troca de paisagem por seção, neve, controles de luz e neve, painel Foco e player de projetos.
+- `assets/images/alps/`: paisagens e peças do chalé. Autoria e licenças em `assets/images/alps/CREDITOS.md`.
+- `assets/images/profile-cutout.webp`: retrato exibido no painel da abertura e em Sobre mim, com fundo transparente.
 - `assets/images/profile.jpg`: foto anterior.
 - `assets/icons/favicon.svg`: ícone do site.
 - Ícones de interface e logos: [Bootstrap Icons v1.13.1](https://icons.getbootstrap.com/),
@@ -106,7 +113,9 @@ de transferência está disponível em um contexto seguro (HTTPS ou localhost).
 
 - Uma navegação com indicação da seção atual, no cabeçalho do desktop e na barra inferior do celular.
 - Estante com seleção ao passar o mouse, abertura com um clique ou toque e navegação por teclado. A lista de projetos fica acessível sem JavaScript.
-- Movimento em camadas da foto seguindo o mouse em toda a página no desktop e reagindo ao toque sobre o retrato no celular, com suporte a `prefers-reduced-motion`.
+- A paisagem muda a cada seção: Oeschinensee, Lauterbrunnen, Grindelwald, Amsteg e Matterhorn.
+- Painéis flutuantes que acompanham o mouse, controles de luz e neve que respondem a arrastar e ao teclado, e player que passa pelos projetos da estante.
+- Movimento em camadas da foto seguindo o mouse no desktop e reagindo ao toque no celular, com suporte a `prefers-reduced-motion`.
 - Controle para pausar e retomar efeitos; movimento reduzido do sistema tem prioridade.
 - Conteúdo e navegação disponíveis mesmo sem JavaScript.
 - Fontes locais de fallback caso o Google Fonts esteja indisponível.
@@ -134,7 +143,7 @@ PDF após editar e mantenha formação e tecnologias sincronizadas com o site.
 - Conteúdo e navegação também conferidos com JavaScript desativado.
 - PDF de uma página renderizado e inspecionado visualmente.
 
-## referências do rework roxo
+## referências de animação
 
 - [OriginKit — Blob Text Reveal](https://www.originkit.dev/components/blob-text-reveal): inspiração para entrada gradual de texto com desfoque.
 - [Skiper UI — Text roll navigation](https://skiper-ui.com/v1/skiper58): referência de interação e cuidado com a navegação.

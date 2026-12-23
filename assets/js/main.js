@@ -77,14 +77,16 @@ window.addEventListener('resize', requestScrollUpdate, { passive: true });
 window.addEventListener('load', requestScrollUpdate);
 updateScroll();
 
-// Follow the mouse across the viewport and keep touch gestures on the portrait.
-const portrait = document.querySelector('[data-parallax]');
+// Follow the mouse across the viewport and keep touch gestures on the portraits.
+const portraits = document.querySelectorAll('[data-parallax]');
 let portraitFrame = 0;
 
 function resetPortrait() {
   window.cancelAnimationFrame(portraitFrame);
-  portrait.style.removeProperty('--shift-x');
-  portrait.style.removeProperty('--shift-y');
+  portraits.forEach((portrait) => {
+    portrait.style.removeProperty('--shift-x');
+    portrait.style.removeProperty('--shift-y');
+  });
 }
 
 function movePortrait(horizontal, vertical) {
@@ -92,8 +94,10 @@ function movePortrait(horizontal, vertical) {
   const y = Math.min(1, Math.max(0, vertical)) - 0.5;
   window.cancelAnimationFrame(portraitFrame);
   portraitFrame = window.requestAnimationFrame(() => {
-    portrait.style.setProperty('--shift-x', `${(x * 38).toFixed(2)}px`);
-    portrait.style.setProperty('--shift-y', `${(y * 26).toFixed(2)}px`);
+    portraits.forEach((portrait) => {
+      portrait.style.setProperty('--shift-x', `${(x * 38).toFixed(2)}px`);
+      portrait.style.setProperty('--shift-y', `${(y * 26).toFixed(2)}px`);
+    });
   });
 }
 
@@ -102,16 +106,18 @@ window.addEventListener('pointermove', (event) => {
   movePortrait(event.clientX / window.innerWidth, event.clientY / window.innerHeight);
 }, { passive: true });
 
-portrait.addEventListener('pointermove', (event) => {
-  if (event.pointerType === 'mouse' || !motionAllowed() || (event.pointerType === 'touch' && !event.isPrimary)) return;
+portraits.forEach((portrait) => {
+  portrait.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'mouse' || !motionAllowed() || (event.pointerType === 'touch' && !event.isPrimary)) return;
 
-  const { left, top, width, height } = portrait.getBoundingClientRect();
-  movePortrait((event.clientX - left) / width, (event.clientY - top) / height);
-}, { passive: true });
+    const { left, top, width, height } = portrait.getBoundingClientRect();
+    movePortrait((event.clientX - left) / width, (event.clientY - top) / height);
+  }, { passive: true });
 
-['pointerleave', 'pointerup', 'pointercancel'].forEach((type) => {
-  portrait.addEventListener(type, (event) => {
-    if (event.pointerType !== 'mouse') resetPortrait();
+  ['pointerleave', 'pointerup', 'pointercancel'].forEach((type) => {
+    portrait.addEventListener(type, (event) => {
+      if (event.pointerType !== 'mouse') resetPortrait();
+    });
   });
 });
 document.documentElement.addEventListener('pointerleave', (event) => {
