@@ -99,6 +99,15 @@
   </header>
   <main id="main">
     <section class="home" id="home" aria-labelledby="hero-title">
+      <div class="home-portrait">
+        <div class="home-portrait-card" data-parallax>
+          <span class="portrait-layers">
+            <img class="portrait-layer portrait-echo portrait-echo-far" src="assets/images/profile-cutout.webp" alt="" width="760" height="1362" draggable="false">
+            <img class="portrait-layer portrait-echo" src="assets/images/profile-cutout.webp" alt="" width="760" height="1362" draggable="false">
+            <img class="portrait-layer portrait-hero" src="assets/images/profile-cutout.webp" alt="Foto de Kaue Oliveira" width="760" height="1362" draggable="false">
+          </span>
+        </div>
+      </div>
       <h1 class="home-name" id="hero-title">Kaue Oliveira</h1>
       <div class="home-stage">
         <p class="home-copy">Desenvolvedor de software e estudante de Ciência da Computação. Crio aplicações web, APIs e automações.</p>
@@ -111,13 +120,10 @@
               <a class="cc-round is-green" href="https://wa.me/5582987436200" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ui-whatsapp"></use></svg></a>
               <a class="cc-round is-blue" href="mailto:kauedeoliveira.dev@gmail.com" aria-label="Enviar e-mail" title="E-mail"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ui-envelope"></use></svg></a>
             </div>
-            <a class="cc-tile cc-portrait" href="#about" data-parallax aria-label="Sobre mim">
-              <span class="portrait-layers">
-                <img class="portrait-layer portrait-echo portrait-echo-far" src="assets/images/profile-cutout.webp" alt="" width="760" height="1362" draggable="false">
-                <img class="portrait-layer portrait-echo" src="assets/images/profile-cutout.webp" alt="" width="760" height="1362" draggable="false">
-                <img class="portrait-layer portrait-hero" src="assets/images/profile-cutout.webp" alt="" width="760" height="1362" draggable="false">
-              </span>
-            </a>
+            <div class="cc-tile cc-clock" role="img" aria-label="Hora na Suíça" title="Hora na Suíça">
+              <span class="clock-face"><i class="clock-hour"></i><i class="clock-minute"></i><i class="clock-second"></i></span>
+              <span class="clock-label"><i class="swiss-flag"></i>Suíça <time class="clock-time"></time></span>
+            </div>
             <a class="cc-tile cc-round-tile" href="assets/docs/kaue-oliveira-curriculo.pdf" download aria-label="Baixar currículo" title="Baixar currículo"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ui-person-badge"></use></svg></a>
             <button class="cc-tile cc-round-tile cc-motion" type="button" aria-pressed="false" aria-label="Pausar efeitos" title="Pausar efeitos"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ui-airplane"></use></svg></button>
             <label class="cc-tile cc-slider cc-light" title="Luz da paisagem"><span class="visually-hidden">Luz da paisagem</span><input type="range" min="35" max="115" value="100" step="1" data-control="light"><svg class="icon" aria-hidden="true" focusable="false"><use href="#ui-sun"></use></svg></label>

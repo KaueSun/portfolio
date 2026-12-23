@@ -11,7 +11,7 @@
 }
 
 /*
- * The landscape box keeps the 3:2 photo ratio, so the name, the photo and the
+ * The landscape box keeps the 3:2 photo ratio, so the name, the card and the
  * tree cutout share one coordinate system at any screen size.
  */
 :root {
@@ -47,7 +47,7 @@
   max-width: none;
   height: var(--scene-h);
 }
-/* Trees and meadow in front of the name. The cutout is 1500x480 at 560,1000 of the 2560x1706 photo. */
+/* Trees and meadow in front of the portrait card. The cutout is 1500x480 at 560,1000 of the 2560x1706 photo. */
 .scenery-front { z-index: 2; }
 .scenery-front img {
   position: absolute;
@@ -103,7 +103,7 @@
 .home { position: relative; min-height: var(--view-h); }
 .home-name {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: var(--shore);
   left: 0;
   width: 100%;
@@ -116,6 +116,31 @@
   text-shadow: 0 .03em .3em #06222a59;
   transform: translate(calc(var(--drift-x, 0) * -7px), calc(-81% + var(--drift-y, 0) * -4px));
 }
+/* Portrait card between the landscape and the name, like a contact poster on the phone. */
+.home-portrait {
+  --card-top: 98px;
+  position: absolute;
+  z-index: 1;
+  top: var(--card-top);
+  left: 50%;
+  width: clamp(250px, 27vw, 500px);
+  height: calc(var(--shore) + clamp(16px, 2vw, 34px) - var(--card-top));
+  translate: -50%;
+  perspective: 1200px;
+}
+.home-portrait-card {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #ffffff59;
+  border-radius: clamp(34px, 3.2vw, 54px);
+  background: radial-gradient(circle at 50% 30%, #86a5a8, #24383e 78%);
+  box-shadow: 0 0 0 7px #ffffff2b, 0 30px 70px #04121680, inset 0 1px #ffffff73;
+  transform: rotateY(calc(var(--drift-x, 0) * 4deg)) rotateX(calc(var(--drift-y, 0) * -3deg));
+  touch-action: pan-y pinch-zoom;
+}
+.home-portrait-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#0b1c2200 48%, #0b1c22b8 82%, #0b1c22d9); }
+.home-portrait .portrait-layer { --reach: .5; top: 5%; width: auto; height: 114%; }
 .home-stage {
   display: grid;
   grid-template: "left copy right" var(--view-h) / clamp(236px, 21vw, 318px) minmax(0, 1fr) clamp(236px, 21vw, 318px);
@@ -167,7 +192,25 @@
 .cc-round.is-light { color: #15191c; background: #f4f6f6; }
 .cc-round.is-blue { background: #1f7af0; }
 .cc-round.is-green { color: #06240f; background: #35c75a; }
-.cc-portrait { grid-area: span 2 / span 2; aspect-ratio: 1; overflow: hidden; background: radial-gradient(circle at 50% 34%, #6f8b8f, #26363b 76%); --lift: 16; }
+.cc-clock { grid-area: span 2 / span 2; display: grid; place-content: center; justify-items: center; gap: 7%; aspect-ratio: 1; container-type: inline-size; --lift: 16; }
+.clock-face {
+  position: relative;
+  width: 66cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #f7f9f9 74%, #0000 74.5%) center / 88% 88% no-repeat,
+    repeating-conic-gradient(from -1.6deg, #2b3338 0 3.2deg, #0000 0 30deg) center / 91% 91% no-repeat,
+    #f7f9f9;
+}
+.clock-face i { position: absolute; bottom: 50%; left: 50%; width: var(--thick); height: var(--long); margin-left: calc(var(--thick) / -2); border-radius: 9px; background: #15191c; transform: rotate(var(--angle, 0deg)); transform-origin: 50% 100%; }
+.clock-face .clock-hour { --thick: 4.4cqw; --long: 25%; }
+.clock-face .clock-minute { --thick: 3.2cqw; --long: 37%; }
+.clock-face .clock-second { --thick: 1.4cqw; --long: 40%; background: #f28a1c; }
+.clock-face::after { content: ''; position: absolute; inset: 0; width: 7cqw; height: 7cqw; margin: auto; border-radius: 50%; background: #f28a1c; }
+.clock-label { display: flex; align-items: center; gap: 5px; font-size: clamp(10px, 9.5cqw, 13px); font-weight: 650; line-height: 1.2; white-space: nowrap; }
+.clock-time { color: #d4dbdc; font-variant-numeric: tabular-nums; }
+.swiss-flag { width: 1.05em; aspect-ratio: 1; border-radius: 3px; background: linear-gradient(#fff 0 0) center / 62% 20% no-repeat, linear-gradient(#fff 0 0) center / 20% 62% no-repeat, #d8232a; }
 .cc-round-tile { display: grid; place-items: center; width: 100%; aspect-ratio: 1; padding: 0; border-radius: 50%; --lift: 6; }
 .cc-round-tile .icon { width: 36%; height: 36%; }
 .cc-motion[aria-pressed="true"] { background: #f28a1c; }
@@ -196,7 +239,7 @@
 .cc-snow::before { min-height: 0; }
 .cc-slider input { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; writing-mode: vertical-lr; direction: rtl; cursor: inherit; }
 .cc-slider:focus-within:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 3px; }
-html:not(.has-js) :is(.cc-slider, .cc-motion) { visibility: hidden; }
+html:not(.has-js) :is(.cc-slider, .cc-motion, .cc-clock) { visibility: hidden; }
 
 .home-tech { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; gap: 9px 11px; margin: 3px 0 0; padding: 0; list-style: none; transform-style: preserve-3d; }
 .home-tech a { display: grid; justify-items: center; gap: 6px; color: #fff; font-size: 11px; font-weight: 650; line-height: 1.2; text-shadow: 0 1px 4px #04120fe0, 0 0 10px #04120f; }
@@ -255,7 +298,7 @@ html:not(.has-js) :is(.cc-slider, .cc-motion) { visibility: hidden; }
   .cc-motion[aria-pressed="true"]:hover { background: #ff9c33; }
 }
 
-/* Interactive portrait, shared by the control center tile and the profile card. */
+/* Interactive portrait, shared by the opening card and the profile card. */
 .portrait-stage {
   position: relative;
   aspect-ratio: 1 / 1.02;
@@ -282,9 +325,6 @@ html:not(.has-js) :is(.cc-slider, .cc-motion) { visibility: hidden; }
 }
 .portrait-echo { --echo-x: 26px; --echo-y: 4px; opacity: .26; filter: grayscale(1) brightness(.6); }
 .portrait-echo-far { --echo-x: 52px; --echo-y: 9px; opacity: .13; }
-.cc-portrait .portrait-layer { --reach: .3; top: 9%; width: 92%; }
-.cc-portrait .portrait-echo { --echo-x: 11px; }
-.cc-portrait .portrait-echo-far { --echo-x: 22px; }
 
 /* Glass surfaces over the landscapes */
 .page-sections, .portfolio-page > .footer { position: relative; z-index: 4; }
@@ -321,14 +361,18 @@ html:not(.has-js) :is(.cc-slider, .cc-motion) { visibility: hidden; }
 .portfolio-page > .footer { width: 100%; border: 0; background: #0d181ce0; padding-inline: max(32px, (100% - var(--panel-width)) / 2); }
 
 /* Motion */
+@media (prefers-reduced-motion: reduce) { .clock-second { display: none; } }
+.motion-paused .clock-second { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .has-js .home-name { animation: name-rise 1.5s .15s var(--ease) backwards; }
+  .home-portrait { animation: float 10s -2s ease-in-out infinite alternate; }
+  .has-js .home-portrait-card { animation: card-in 1.2s var(--ease) backwards; }
   .home-copy { animation: fade-in 1s .9s backwards; }
   .spatial-left { animation: float 9s ease-in-out infinite alternate; }
   .spatial-right { animation: float 11s -4s ease-in-out infinite alternate; }
   .player { animation: panel-right 1.1s .55s var(--ease) backwards; }
   .control-center > .cc-tile, .home-tech li { animation: tile-in .75s calc(.35s + var(--order, 0) * 45ms) var(--ease) backwards; }
-  .cc-links { --order: 0; } .cc-portrait { --order: 2; } .cc-round-tile { --order: 4; } .cc-motion { --order: 5; }
+  .cc-links { --order: 0; } .cc-clock { --order: 2; } .cc-round-tile { --order: 4; } .cc-motion { --order: 5; }
   .cc-focus { --order: 6; } .cc-light { --order: 7; } .cc-snow { --order: 8; } .home-tech li { --order: 10; }
   .home-tech li:nth-child(4n+2) { --order: 11; } .home-tech li:nth-child(4n+3) { --order: 12; } .home-tech li:nth-child(4n) { --order: 13; }
   .focus-panel > * { animation: tile-in .5s calc(var(--order, 0) * 45ms) var(--ease) backwards; }
@@ -336,6 +380,7 @@ html:not(.has-js) :is(.cc-slider, .cc-motion) { visibility: hidden; }
   .focus-panel > :nth-child(5) { --order: 4; } .focus-panel > :nth-child(6) { --order: 5; }
   .control-center.is-returning > .cc-tile, .is-returning .home-tech li { animation-delay: calc(var(--order, 0) * 22ms); }
   @keyframes name-rise { from { opacity: 0; transform: translateY(28%); } }
+  @keyframes card-in { from { opacity: 0; transform: translateY(60px) scale(.92); } }
   @keyframes fade-in { from { opacity: 0; } }
   @keyframes float { from { transform: translateY(-6px); } to { transform: translateY(7px); } }
   @keyframes panel-right { from { opacity: 0; transform: translateX(80px) rotateY(-58deg); } }
@@ -346,6 +391,7 @@ html:not(.has-js) :is(.cc-slider, .cc-motion) { visibility: hidden; }
   :root { --shore: calc(var(--scene-top) + var(--scene-h) * .655); }
   .home { padding-bottom: 84px; }
   .home-name { font-size: clamp(50px, 14.6vw, 104px); }
+  .home-portrait { --card-top: 104px; width: clamp(240px, 46vw, 400px); }
   .home-stage { grid-template: "copy copy" auto "left right" auto / minmax(0, 1fr) minmax(0, 1fr); gap: 30px clamp(20px, 5vw, 48px); align-items: start; width: calc(100% - 48px); }
   .home-copy { margin-top: calc(var(--shore) + 24px); font-size: 15px; }
   .spatial { width: min(100%, 330px); margin: 0 auto; }
@@ -357,6 +403,7 @@ html:not(.has-js) :is(.cc-slider, .cc-motion) { visibility: hidden; }
 
 @media (max-width: 620px) {
   .home { padding-bottom: 60px; }
+  .home-portrait { --card-top: 74px; width: min(74vw, 300px); }
   .home-stage { grid-template: "copy" auto "left" auto "right" auto / minmax(0, 1fr); gap: 26px; }
   .home-copy { width: min(38ch, 100%); font-size: 14px; }
   .spatial { width: min(100%, 322px); }

@@ -5,7 +5,7 @@ painéis de vidro flutuantes inspirados na Central de Controle do iPhone.
 
 ## estrutura
 
-- Apresentação: nome entre o lago e os pinheiros, painel de atalhos à esquerda (contatos, currículo, luz, neve, foco e habilidades) e player de projetos à direita.
+- Apresentação: cartão com a foto no centro, atrás do nome, painel de atalhos à esquerda (contatos, hora da Suíça, currículo, luz, neve, foco e habilidades) e player de projetos à direita.
 - Sobre mim: foto interativa, objetivos profissionais e áreas de atuação.
 - Projetos: OliSnack API em destaque e estante em forma de chalé suíço com 11 livros. Cada livro abre uma ficha com imagem, data do último commit registrado, tecnologias e links.
 - Estudos de caso: páginas estáticas dos três projetos principais, com problema,
@@ -92,9 +92,9 @@ portfolio/
 - `assets/js/effects.js`: botões magnéticos e iluminação dos cards.
 - `assets/js/guide.js`: guia opcional com perguntas e respostas prontas, em um
   diálogo nativo acessível. Não executa IA, não usa microfone e não envia dados.
-- `assets/js/alps.js`: troca de paisagem por seção, neve, controles de luz e neve, painel Foco e player de projetos.
+- `assets/js/alps.js`: troca de paisagem por seção, neve, controles de luz e neve, relógio com a hora da Suíça, painel Foco e player de projetos.
 - `assets/images/alps/`: paisagens e peças do chalé. Autoria e licenças em `assets/images/alps/CREDITOS.md`.
-- `assets/images/profile-cutout.webp`: retrato exibido no painel da abertura e em Sobre mim, com fundo transparente.
+- `assets/images/profile-cutout.webp`: retrato exibido no cartão da abertura e em Sobre mim, com fundo transparente.
 - `assets/images/profile.jpg`: foto anterior.
 - `assets/icons/favicon.svg`: ícone do site.
 - Ícones de interface e logos: [Bootstrap Icons v1.13.1](https://icons.getbootstrap.com/),

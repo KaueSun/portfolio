@@ -132,6 +132,26 @@
     apply();
   });
 
+  // Clock with the time in Switzerland, summer time included.
+  const clock = document.querySelector('.cc-clock');
+  const clockTime = clock.querySelector('.clock-time');
+  const swissTime = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Zurich', timeStyle: 'medium' });
+  function updateClock() {
+    const text = swissTime.format(new Date());
+    const [hours, minutes, seconds] = text.split(':').map(Number);
+    const turn = (hand, degrees) => clock.querySelector(hand).style.setProperty('--angle', `${degrees}deg`);
+    turn('.clock-hour', (hours % 12) * 30 + minutes / 2);
+    turn('.clock-minute', minutes * 6 + seconds / 10);
+    turn('.clock-second', seconds * 6);
+    const short = text.slice(0, 5);
+    if (clockTime.textContent !== short) {
+      clockTime.textContent = short;
+      clock.setAttribute('aria-label', `Hora na Suíça: ${short}`);
+    }
+    setTimeout(updateClock, 1000 - Date.now() % 1000);
+  }
+  updateClock();
+
   const motionButton = document.querySelector('.cc-motion');
   const footerToggle = document.querySelector('#effects-toggle');
   function syncMotion() {
