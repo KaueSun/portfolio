@@ -175,6 +175,8 @@ html:has(.portfolio-page) { --header-height: 96px; }
 .certificate-card h3 { font-size: 17px; line-height: 1.3; }
 .certificate-card p { margin-top: 4px; color: var(--muted); font-size: 13px; }
 .certificate-card .text-link { gap: 6px; }
+.certificate-links { display: flex; flex-wrap: wrap; gap: 0 22px; }
+@media (min-width: 701px) { .certificate-card:first-child:nth-last-child(odd) { grid-column: 1 / -1; } }
 .contact-section { border-color: var(--line); background: var(--graphite); }
 .contact-inner { padding-block: 52px 42px; }
 .contact-inner h2 { margin: 0 0 18px; }

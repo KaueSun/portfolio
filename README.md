@@ -5,7 +5,7 @@ painéis de vidro flutuantes inspirados na Central de Controle do iPhone.
 
 ## estrutura
 
-- Apresentação: cartão com a foto no centro, atrás do nome, painel de atalhos à esquerda (contatos, hora da Suíça, currículo, luz, neve, foco e habilidades) e player de projetos à direita.
+- Apresentação: cartão com a foto no centro, atrás do nome, painel de atalhos à esquerda (contatos, atividade no GitHub, currículo, luz, neve, foco e habilidades) e player de projetos à direita.
 - Sobre mim: foto interativa, objetivos profissionais e áreas de atuação.
 - Projetos: OliSnack API em destaque e estante em forma de chalé suíço com 11 livros. Cada livro abre uma ficha com imagem, data do último commit registrado, tecnologias e links.
 - Estudos de caso: páginas estáticas dos três projetos principais, com problema,
@@ -56,6 +56,7 @@ portfolio/
 │   ├── eevee/index.html
 │   ├── olisnack/index.html
 │   └── viral-cuts/index.html
+├── api/contributions.mjs
 ├── scripts/build_resume.py
 └── assets/
     ├── css/
@@ -92,7 +93,9 @@ portfolio/
 - `assets/js/effects.js`: botões magnéticos e iluminação dos cards.
 - `assets/js/guide.js`: guia opcional com perguntas e respostas prontas, em um
   diálogo nativo acessível. Não executa IA, não usa microfone e não envia dados.
-- `assets/js/alps.js`: troca de paisagem por seção, neve, controles de luz e neve, relógio com a hora da Suíça, painel Foco e player de projetos.
+- `assets/js/alps.js`: troca de paisagem por seção, neve, controles de luz e neve, gráfico de atividade no GitHub, painel Foco e player de projetos.
+- `api/contributions.mjs`: função da Vercel que lê o calendário público de contribuições do GitHub, sem token, com cache de uma hora. Fora da Vercel, o painel continua como link para o perfil.
+- `assets/docs/certificado-secomp-2026.pdf`: certificado da SECOMP exibido em Certificados.
 - `assets/images/alps/`: paisagens e peças do chalé. Autoria e licenças em `assets/images/alps/CREDITOS.md`.
 - `assets/images/profile-cutout.webp`: retrato exibido no cartão da abertura e em Sobre mim, com fundo transparente.
 - `assets/images/profile.jpg`: foto anterior.
@@ -112,7 +115,7 @@ de transferência está disponível em um contexto seguro (HTTPS ou localhost).
 ## interações e acessibilidade
 
 - Uma navegação com indicação da seção atual, no cabeçalho do desktop e na barra inferior do celular.
-- Estante com seleção ao passar o mouse, abertura com um clique ou toque e navegação por teclado. A lista de projetos fica acessível sem JavaScript.
+- Estante com seleção ao passar o mouse, ou deslizar o dedo, abertura com um clique (no celular, um segundo toque ou "Abrir projeto") e navegação por teclado. A lista de projetos fica acessível sem JavaScript.
 - A paisagem muda a cada seção: Oeschinensee, Lauterbrunnen, Grindelwald, Amsteg e Matterhorn.
 - Painéis flutuantes que acompanham o mouse, controles de luz e neve que respondem a arrastar e ao teclado, e player que passa pelos projetos da estante.
 - Movimento em camadas da foto seguindo o mouse no desktop e reagindo ao toque no celular, com suporte a `prefers-reduced-motion`.

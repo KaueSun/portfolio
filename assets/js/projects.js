@@ -131,7 +131,7 @@
     </div>
     <p class="project-shelf-hint" id="project-shelf-hint">
       <span class="project-shelf-hint-mouse">Passe o mouse pela estante para explorar. Clique em um livro para abrir.</span>
-      <span class="project-shelf-hint-touch">Toque em um livro para abrir o projeto.</span>
+      <span class="project-shelf-hint-touch">Deslize o dedo pelos livros para explorar. Toque de novo no livro para abrir.</span>
     </p>`;
   const cover = shelf.querySelector('.project-shelf-cover');
   const coverImage = cover.querySelector('img');
@@ -172,6 +172,7 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const animationsEnabled = () => !reduceMotion.matches && !document.documentElement.classList.contains('motion-paused');
   let selected = -1;
+  let previewing = false;
   let trigger = null;
   let coverTurn;
 
@@ -263,7 +264,11 @@
       if (event.pointerType === 'mouse') select(index);
     });
     button.addEventListener('focus', () => select(index));
-    button.addEventListener('click', () => openProject(index, button));
+    button.addEventListener('click', (event) => {
+      // The first touch only shows the book below; keyboard clicks have no detail and always open.
+      if (previewing && event.detail) { previewing = false; return; }
+      openProject(index, button);
+    });
     return button;
   });
 
@@ -274,6 +279,20 @@
     row.append(...books.slice(offset, offset + 6));
     rows.append(row);
   }
+  // A finger over the shelf works like the mouse: the book under it is shown below.
+  const bookUnder = ({ clientX, clientY }) => books.indexOf(document.elementFromPoint(clientX, clientY)?.closest('.project-spine'));
+  rows.addEventListener('pointerdown', (event) => {
+    const index = bookUnder(event);
+    previewing = event.pointerType !== 'mouse' && index >= 0 && index !== selected;
+    if (previewing) select(index);
+  });
+  rows.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'mouse' || !event.isPrimary) return;
+    const index = bookUnder(event);
+    if (index < 0 || index === selected) return;
+    previewing = true;
+    select(index);
+  }, { passive: true });
   rows.addEventListener('keydown', (event) => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
