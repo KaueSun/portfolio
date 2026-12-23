@@ -8,43 +8,43 @@
     "eevee": {
       "date": "2026-09-25",
       "caption": "Captura do estudo de caso da EEVEE.",
-      "color": "#4f4072",
-      "ink": "#f4e9ff",
+      "color": "#9b2c26",
+      "ink": "#fff0e4",
       "height": 174
     },
     "viral-bot": {
       "date": "2026-03-21",
       "caption": "Captura do estudo de caso do Viral Cuts Bot.",
-      "color": "#c4b4d4",
-      "ink": "#231b31",
+      "color": "#e6d9bd",
+      "ink": "#33230f",
       "height": 184
     },
     "olisnack": {
       "date": "2026-08-10",
       "caption": "Captura do estudo de caso da OliSnack API.",
-      "color": "#9b86c6",
-      "ink": "#171224",
+      "color": "#d9a441",
+      "ink": "#2a1a08",
       "height": 192
     },
     "ktalk": {
       "date": "2026-10-15",
       "caption": "Ilustração do fluxo de legendas no KTalk.",
-      "color": "#63608c",
-      "ink": "#f3eeff",
+      "color": "#1f6b74",
+      "ink": "#effbfa",
       "height": 169
     },
     "graph-wars": {
       "date": "2026-11-23",
       "caption": "Ilustração de um desafio de caminhos em grafos.",
-      "color": "#b8a4ef",
-      "ink": "#1b1430",
+      "color": "#3d6b3f",
+      "ink": "#f2f9ea",
       "height": 189
     },
     "calmamente": {
       "date": "2025-11-28",
       "caption": "Ilustração dos módulos do projeto em equipe.",
-      "color": "#81839c",
-      "ink": "#141423",
+      "color": "#8fb7c6",
+      "ink": "#10252e",
       "height": 174,
       "tags": [
         "Next.js",
@@ -56,38 +56,38 @@
     "estoque": {
       "date": "2026-04-28",
       "caption": "Captura da tela de entrada do Sistema de estoque.",
-      "color": "#3d3851",
-      "ink": "#f2ecff",
+      "color": "#5b3a24",
+      "ink": "#ffeedd",
       "height": 151
     },
     "nutrisearch": {
       "date": "2026-03-31",
       "caption": "Captura da tela de busca do NutriSearch.",
-      "color": "#69617c",
-      "ink": "#f7f2ff",
+      "color": "#8aa552",
+      "ink": "#17200a",
       "height": 162
     },
     "dashboard": {
       "date": "2026-03-18",
       "caption": "Captura da interface do dashboard com dados de demonstração.",
-      "color": "#a296b7",
-      "ink": "#1d162b",
+      "color": "#c8683c",
+      "ink": "#230d04",
       "height": 154,
       "shortTitle": "Dashboard"
     },
     "socratico": {
       "date": "2025-11-19",
       "caption": "Ilustração de uma sessão no terminal.",
-      "color": "#49465b",
-      "ink": "#f3ecff",
+      "color": "#27384a",
+      "ink": "#e8f1f8",
       "height": 163,
       "shortTitle": "Conselheiro"
     },
     "portfolio": {
       "date": "2026-12-11",
       "caption": "Captura da abertura do portfólio.",
-      "color": "#766599",
-      "ink": "#fbf5ff",
+      "color": "#c9302c",
+      "ink": "#fff5f2",
       "height": 148
     }
   };
@@ -109,11 +109,14 @@
     };
   });
   if (!projects.length) return;
+  window.portfolioProjects = projects;
 
   const shelf = document.createElement('div');
   shelf.className = 'project-shelf';
   shelf.innerHTML = `
+    <div class="chalet-roof" aria-hidden="true"></div>
     <div class="project-shelf-frame">
+      <div class="chalet-snow" aria-hidden="true"></div>
       <div class="project-shelf-rows" role="group" aria-label="Livros dos projetos" aria-describedby="project-shelf-hint"></div>
       <div class="project-shelf-display">
         <button type="button" class="project-shelf-cover" aria-haspopup="dialog" aria-controls="project-volume">
@@ -173,8 +176,8 @@
   let coverTurn;
 
   function applyCoverStyle(element, info) {
-    element.style.setProperty('--book-color', info?.color ?? '#776991');
-    element.style.setProperty('--book-ink', info?.ink ?? '#f5eeff');
+    element.style.setProperty('--book-color', info?.color ?? '#3c6675');
+    element.style.setProperty('--book-ink', info?.ink ?? '#f5fbfa');
     element.style.setProperty('--book-height', info?.height ?? 170);
   }
 

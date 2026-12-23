@@ -2,18 +2,19 @@
 
 .project-shelf {
   --shelf-ease: cubic-bezier(.2, .75, .2, 1);
-  margin: 18px 0 0;
+  --wood: url('../images/alps/madeira.webp');
+  position: relative;
+  margin: 6px 0 0;
   color: var(--text);
 }
 
 .project-shelf-frame {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(222px, 32%);
-  padding: 7px;
-  border: 1px solid var(--line-strong);
-  border-radius: 17px;
-  background: linear-gradient(145deg, #303039, #19191e 50%, #25242c);
-  box-shadow: 0 18px 45px #0005, inset 0 1px #d6c9ff28, inset 0 -3px #0a090d;
+  padding: 0 16px 34px;
+  background: linear-gradient(90deg, #1c0d05b3, transparent 1.6% 98.4%, #1c0d05b3), linear-gradient(#2a14084d, #2a14084d), var(--wood) 0 0 / 800px;
+  box-shadow: 0 34px 60px #02091480, inset 0 26px 26px -16px #0f0602b8;
 }
 
 .project-shelf-rows { min-width: 0; }
@@ -25,24 +26,25 @@
   gap: clamp(4px, 1vw, 12px);
   position: relative;
   isolation: isolate;
-  min-height: 212px;
-  padding: 13px 10px 12px;
+  min-height: 222px;
+  padding: 18px 10px 16px;
   background:
-    radial-gradient(ellipse at 51% 30%, #68608442, transparent 76%),
-    repeating-linear-gradient(93deg, #dcd1ff08 0 1px, transparent 1px 7px), #15141a;
-  box-shadow: inset 8px 9px 22px #0009, inset -6px 0 14px #0009;
+    radial-gradient(ellipse 62% 90% at 50% 0, #ffbf6675, transparent 78%),
+    linear-gradient(#1a0b04a6, #1a0b04cc), var(--wood) 0 -62px / 800px;
+  box-shadow: inset 14px 0 20px #0d0502cc, inset -12px 0 20px #0d0502b3, inset 0 12px 16px #0d0502b3;
 }
 
-.project-shelf-row:first-child { border-radius: 9px 0 0 0; }
-.project-shelf-row:last-child { min-height: 180px; border-radius: 0 0 0 9px; }
+.project-shelf-row:last-child { min-height: 192px; }
 
 .project-shelf-row::after {
   position: absolute;
+  z-index: 1;
   content: '';
-  inset: auto 0 0;
-  height: 12px;
-  background: linear-gradient(#9a8dbf 0, #50465e 14%, #3c3647 25%, #202027 80%, #141317);
-  box-shadow: 0 5px 10px #0009;
+  inset: auto -4px 0;
+  height: 16px;
+  border-radius: 2px;
+  background: linear-gradient(#ffdfa870 0 1.5px, transparent 2px 60%, #1f0e0599), var(--wood) 0 -8px / 800px;
+  box-shadow: 0 8px 12px #0a0401b3;
   pointer-events: none;
 }
 
@@ -73,10 +75,10 @@
   display: grid;
   place-items: center;
   padding: 13px 3px;
-  border: 1px solid #19171b8c;
+  border: 1px solid #1c0e068c;
   border-radius: 4px 4px 2px 2px;
   background: repeating-linear-gradient(89deg, #ffffff0d 0 1px, transparent 1px 4px),
-    linear-gradient(90deg, #06030951, #ffffff20 15%, transparent 27% 74%, #110b2152), var(--book-color);
+    linear-gradient(90deg, #1206034d, #ffffff20 15%, transparent 27% 74%, #1a0a0352), var(--book-color);
   box-shadow: inset 1px 1px 2px #fff5, inset -3px -5px 7px #0003, 4px 3px 7px #0007;
   pointer-events: none;
   transition: transform 175ms var(--shelf-ease), filter 175ms ease, box-shadow 175ms ease;
@@ -96,7 +98,7 @@
 .project-spine[aria-pressed="true"] .project-spine-label {
   transform: translateY(-7px);
   filter: brightness(1.19);
-  box-shadow: inset 1px 1px 2px #fff8, 0 0 1px 1px #d2bcff75, 0 5px 17px #b69afa40;
+  box-shadow: inset 1px 1px 2px #fff8, 0 0 1px 1px #ffd58ea6, 0 5px 22px #ffb95080;
 }
 
 .project-spine-title {
@@ -114,11 +116,12 @@
   justify-items: center;
   min-width: 0;
   gap: 12px;
-  padding: 21px 14px 15px;
-  border-left: 5px solid #35313e;
-  border-radius: 0 9px 9px 0;
-  background: radial-gradient(ellipse at 55% 33%, #7465994a, transparent 72%), #191820;
-  box-shadow: inset 0 9px 23px #0006, inset -9px 0 14px #0007;
+  padding: 25px 14px 18px;
+  border-left: 18px solid transparent;
+  background:
+    radial-gradient(ellipse at 50% 26%, #ffc06a8a, transparent 70%) padding-box,
+    linear-gradient(#1a0b0499, #1a0b04cc) padding-box, var(--wood) 0 -186px / 800px padding-box;
+  box-shadow: inset 0 14px 22px #0d0502b3, inset -9px 0 16px #0d050299, inset 10px 0 16px #0d050299;
 }
 
 .project-shelf-cover {
@@ -130,12 +133,12 @@
   width: min(100%, 203px);
   padding: 17px 13px 15px 18px;
   aspect-ratio: .76;
-  border: 1px solid color-mix(in srgb, var(--book-color), #e4d6ff 27%);
+  border: 1px solid color-mix(in srgb, var(--book-color), #fff0d8 27%);
   border-radius: 4px 7px 7px 5px;
   background: repeating-linear-gradient(94deg,#ffffff13 0 1px,transparent 1px 4px),
-    linear-gradient(90deg,#211a34ba,transparent 9%,#ffffff16 14%,#08050d26), var(--book-color);
+    linear-gradient(90deg,#24120aba,transparent 9%,#ffffff16 14%,#0d050226), var(--book-color);
   color: var(--book-ink);
-  box-shadow: 4px 2px 0 #b5adc2, 7px 3px 0 #64606e, 14px 16px 23px #0009;
+  box-shadow: 4px 2px 0 #e6dcc6, 7px 3px 0 #8b7c66, 14px 16px 23px #0009;
   transform: perspective(580px) rotateY(-6deg) rotateZ(-3deg);
   cursor: pointer;
 }
@@ -164,9 +167,9 @@
   height: auto;
   aspect-ratio: 16 / 11;
   overflow: hidden;
-  border: 1px solid #211a2c8c;
+  border: 1px solid #2c1a108c;
   border-radius: 2px;
-  background: #181622;
+  background: #1b120c;
 }
 
 .project-shelf-cover strong {
@@ -177,9 +180,31 @@
 }
 
 .project-shelf-selection { display: grid; justify-items: center; gap: 6px; text-align: center; }
-.project-shelf-selection p { margin: 0; color: var(--muted); font-size: .73rem; }
-.project-shelf-hint { margin: 9px 2px 0; color: var(--muted); font-size: .78rem; }
+.project-shelf-selection p { margin: 0; color: #f6e3c8; font-size: .73rem; }
+.project-shelf-hint { margin: 22px 2px 0; color: #edf3f2; font-size: .8rem; text-shadow: 0 1px 8px #06141a; }
 .project-shelf-hint-touch { display: none; }
+
+/* Snowy gable on top and the drift at the foot of the chalet */
+.chalet-roof {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 1312 / 268;
+  margin: 0 -2.903% -1px;
+  background: url('../images/alps/chale-telhado.webp') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.chalet-snow {
+  position: absolute;
+  z-index: 1;
+  right: -3.4%;
+  bottom: -15px;
+  left: -3.4%;
+  aspect-ratio: 1360 / 72;
+  background: url('../images/alps/neve-base.webp') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.project-shelf .project-shelf-action--primary { color: #2c1605; border-color: #ffe0a4; background: var(--lamp); }
+.project-shelf .project-shelf-action--primary:hover { background: #ffdc9f; }
 
 .project-shelf-action {
   display: inline-flex;
@@ -199,9 +224,9 @@
   text-decoration: none;
   cursor: pointer;
 }
-.project-shelf-action:hover { border-color: var(--accent-hover); background: #c9b9fb2c; }
-.project-shelf-action--primary { color: #201631; background: var(--accent); }
-.project-shelf-action--primary:hover { color: #201631; background: #e3d7ff; }
+.project-shelf-action:hover { border-color: var(--accent-hover); background: #a6e3e02c; }
+.project-shelf-action--primary { color: #0d2426; background: var(--accent); }
+.project-shelf-action--primary:hover { color: #0d2426; background: #cff3f0; }
 .project-shelf-action .icon { width: 15px; height: 15px; }
 
 body:has(.project-volume[open]) { overflow: hidden; }
@@ -215,17 +240,17 @@ body:has(.project-volume[open]) { overflow: hidden; }
   border-radius: 13px;
   background: var(--surface);
   color: var(--text);
-  box-shadow: 0 0 0 2px #171521, 0 6px 0 #3e394a, 0 38px 90px #000b;
+  box-shadow: 0 0 0 2px #0e1a1e, 0 6px 0 #5a3a22, 0 38px 90px #000b;
   overscroll-behavior: contain;
 }
-.project-volume::backdrop { background: #0a090de0; backdrop-filter: blur(5px); }
+.project-volume::backdrop { background: #081114d9; backdrop-filter: blur(5px); }
 .project-volume-spread { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .project-volume-media {
   display: grid;
   align-content: center;
   margin: 0;
   padding: clamp(18px, 4vw, 39px);
-  background: radial-gradient(ellipse at 35% 20%, #4a3d653d, transparent 76%), linear-gradient(90deg,#22212a 92%,#14131b);
+  background: radial-gradient(ellipse at 40% 20%, #ffc06a5c, transparent 76%), linear-gradient(#1a0b0499, #1a0b04b3), url("../images/alps/madeira.webp") 0 0 / 800px;
 }
 .project-volume-media img {
   display: block;
@@ -234,7 +259,7 @@ body:has(.project-volume[open]) { overflow: hidden; }
   object-fit: contain;
   border: 1px solid var(--line-strong);
   border-radius: 8px;
-  background: #141319;
+  background: #1c120b;
   box-shadow: 0 10px 22px #0007;
 }
 .project-volume-media figcaption { margin-top: 9px; color: var(--muted); font-size: .76rem; }
@@ -243,7 +268,7 @@ body:has(.project-volume[open]) { overflow: hidden; }
   align-content: center;
   min-width: 0;
   padding: clamp(18px, 4vw, 39px);
-  background: linear-gradient(90deg,#15131b,#202028 7%,#181820 87%);
+  background: linear-gradient(90deg,#0f1b20,#1b2b31 7%,#14232a 87%);
 }
 .project-volume-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .project-volume-type { color: var(--accent); margin: 0; font-size: .70rem; font-weight: 750; letter-spacing: .065em; }
@@ -253,11 +278,11 @@ body:has(.project-volume[open]) { overflow: hidden; }
   border-radius: 50%;
   border: 1px solid var(--accent-line);
   color: var(--accent);
-  background: #c9b9fb0e;
+  background: #a6e3e00e;
   font: 1.44rem/1 system-ui, sans-serif;
   cursor: pointer;
 }
-.project-volume-close:hover { background: #c9b9fb24; }
+.project-volume-close:hover { background: #a6e3e024; }
 .project-volume h2 { font-size: clamp(1.75rem, 4vw, 2.7rem); letter-spacing: -.055em; margin: 6px 0 10px; line-height: 1.11; overflow-wrap: anywhere; }
 .project-volume-description { color: var(--muted); font-size: .9rem; margin: 0; line-height: 1.58; }
 .project-volume-facts { margin: 17px 0; padding-top: 14px; border-top: 1px solid var(--line-strong); }
@@ -265,28 +290,28 @@ body:has(.project-volume[open]) { overflow: hidden; }
 .project-volume-facts dt { color: var(--accent); font-size: .69rem; font-weight: 700; }
 .project-volume-facts dd { font-size: .81rem; margin: 3px 0 0; }
 .project-volume-facts ul { display: flex; flex-wrap: wrap; gap: 5px; list-style: none; padding: 0; margin: 6px 0 0; }
-.project-volume-facts li { padding: 3px 7px; background: #c9b9fb0d; border: 1px solid var(--line-strong); border-radius: 5px; }
+.project-volume-facts li { padding: 3px 7px; background: #a6e3e00d; border: 1px solid var(--line-strong); border-radius: 5px; }
 .project-volume .project-details { margin: 0 0 13px; padding-top: 0; }
 .project-volume .project-details summary { color: var(--accent); }
 .project-volume-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 
 @media (max-width: 710px) {
-  .project-shelf-frame { grid-template-columns: 1fr; padding: 5px; border-radius: 13px; }
-  .project-shelf-row:first-child { border-radius: 8px 8px 0 0; }
-  .project-shelf-row:last-child { border-radius: 0; }
-  .project-shelf-row, .project-shelf-row:last-child { min-height: 0; padding: 7px 7px 10px; }
-  .project-shelf-row::after { height: 10px; }
+  .chalet-roof { aspect-ratio: 390 / 142; margin-inline: -2.99%; background-image: url('../images/alps/chale-telhado-m.webp'); }
+  .chalet-snow { right: -4%; bottom: -10px; left: -4%; height: 26px; aspect-ratio: auto; }
+  .project-shelf-frame { grid-template-columns: minmax(0, 1fr); padding: 0 8px 24px; }
+  .project-shelf-row, .project-shelf-row:last-child { min-height: 0; padding: 12px 7px 11px; }
+  .project-shelf-row::after { height: 11px; }
   .project-spine { height: calc(var(--book-height) * .69px + 8px); max-width: 56px; }
   .project-spine-title { font-size: .70rem; }
-  .project-shelf-display { grid-template-columns: 73px minmax(0, 1fr); grid-template-rows: auto; padding: 10px 13px; border: 0; border-radius: 0 0 8px 8px; }
+  .project-shelf-display { grid-template-columns: 73px minmax(0, 1fr); grid-template-rows: auto; padding: 14px 13px; border: 0; }
   .project-shelf-cover { width: 67px; gap: 4px; padding: 7px 5px 7px 8px; }
   .project-shelf-cover::before { inset: 4px 3px 4px 5px; }
   .project-shelf-cover strong { font-size: .58rem; letter-spacing: -.02em; }
   .project-shelf-selection { gap: 4px; }
   .project-volume-spread { grid-template-columns: 1fr; }
   .project-volume { width: min(480px, calc(100% - 16px)); max-height: calc(100dvh - 22px); }
-  .project-volume-media { order: 2; padding-top: 9px; background: #181820; }
-  .project-volume-page { background: #181820; }
+  .project-volume-media { order: 2; padding-top: 9px; background: #14232a; }
+  .project-volume-page { background: #14232a; }
   .project-volume-media img { max-height: 220px; }
 }
 
